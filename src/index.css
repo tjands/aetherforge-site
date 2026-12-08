@@ -1,0 +1,61 @@
+/*
+VOICE   salvage-punk science fantasy: quiet, vast, a little wry
+IDEA    the site behaves like the Kestrel's flight console: HUD frames over a violet Veil sky
+PICTURE in-engine chase shot of the Kestrel at Boneyard-99, then a live Veil star chart
+COLOUR  deep space ink, Veil violet support, molten ember accent, HUD cyan for readouts
+TYPE    Cormorant Garamond for the myth, Chakra Petch for the machine, Barlow for reading
+*/
+@import "tailwindcss";
+
+@theme {
+  --color-space: #07061a;
+  --color-space-2: #0f0c2b;
+  --color-veil: #7b5cff;
+  --color-ember: #ff8a3d;
+  --color-hud: #6fe3ff;
+  --color-ink: #ece9f7;
+  --color-dim: #a9a4c7;
+  --color-line: rgb(140 170 255 / 0.22);
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-tech: "Chakra Petch", ui-monospace, monospace;
+  --font-sans: Barlow, system-ui, sans-serif;
+  --animate-drift: drift 30s ease-in-out infinite alternate;
+  @keyframes drift {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.12) translate(-1.5%, 1%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; color-scheme: dark; }
+  body { @apply bg-space text-ink font-sans text-[17px] leading-relaxed overflow-x-clip; }
+  h1, h2, h3 { @apply font-serif font-semibold leading-[1.05] text-balance; }
+  :focus-visible { outline: 2px solid var(--color-hud); outline-offset: 3px; }
+}
+
+@layer components {
+  /* Panel with HUD corner brackets, like the cockpit screens */
+  .hud {
+    @apply relative rounded-md border border-line bg-space-2/70;
+  }
+  .hud::before, .hud::after {
+    content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none;
+    border: 2px solid var(--color-hud);
+  }
+  .hud::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .hud::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center rounded px-6 font-tech text-base font-semibold no-underline transition hover:-translate-y-px cursor-pointer;
+  }
+  .btn-primary { @apply bg-ember text-[#1a0a00]; }
+  .btn-ghost { @apply border border-line bg-space/50 text-ink; }
+  .label { @apply mb-3.5 block font-tech text-sm font-semibold text-hud; }
+  .band { @apply px-[max(5vw,18px)] py-[clamp(56px,7vw,112px)]; }
+  .h2 { @apply text-[clamp(32px,4.4vw,52px)]; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
