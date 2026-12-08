@@ -31,7 +31,7 @@ npm run preview    # serve the built site
 
 | What | File |
 |---|---|
-| Game copy: features, star systems, crew, Resonances | `src/data.js` |
+| Game copy: features, star systems, crew | `src/data.js` |
 | "Coming soon to Steam" badge (swap for a wishlist link later) | `SteamSoon` in `src/App.jsx` |
 | Sections and layout | `src/App.jsx` |
 | Colours, fonts, HUD panel and button styles | `src/index.css` (`@theme` block) |
@@ -40,4 +40,4 @@ npm run preview    # serve the built site
 ## Before you go public
 
 - The studio paragraph in the Studio section is sample copy.
-- Copy comes from `steam_store_page.md`; features that were still marked [CHECK] there (combat, Resonance unlocks) are worded loosely.
+- Copy comes from `steam_store_page.md`; features that were still marked [CHECK] there (combat, dialogue choices) are worded loosely.

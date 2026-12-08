@@ -49,11 +49,3 @@ export const crew = [
   { id: "vaelen", name: "Vaelen", role: "Sylvarian navigator",
     body: "Inks the Veil-currents by hand: the lanes the Core's charts never showed." },
 ];
-
-export const resonances = [
-  { id: "white", name: "White", colour: "#f2efe6" },
-  { id: "blue", name: "Blue", colour: "#5fb4ff" },
-  { id: "black", name: "Black", colour: "#8a7fa6" },
-  { id: "red", name: "Red", colour: "#ff5a3c" },
-  { id: "green", name: "Green", colour: "#5fd38a" },
-];

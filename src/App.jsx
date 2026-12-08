@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { IMG, features, systems, crew, resonances } from "./data.js";
+import { IMG, features, systems, crew } from "./data.js";
 
 // Swap this for a real "Wishlist on Steam" link once the store page is live.
 function SteamSoon({ small = false }) {
@@ -213,30 +213,16 @@ function Crew() {
   );
 }
 
-function Resonance() {
-  const [sel, setSel] = useState(null);
-  const r = resonances.find((x) => x.id === sel);
+// A quiet interlude rather than a feature pitch: choices matter, without naming the system.
+function Choices() {
   return (
     <section className="band bg-space-2">
-      <div className="mx-auto max-w-[1240px]">
-        <span className="label">Who you are is how you answer</span>
-        <h2 className="h2 max-w-[22ch]">Every choice carries a Resonance.</h2>
-        <div className="mt-7 mb-5 flex flex-wrap gap-2.5">
-          {resonances.map((x) => (
-            <button key={x.id} type="button" aria-pressed={x.id === sel} onClick={() => setSel(x.id)}
-              style={{ "--c": x.colour }}
-              className="inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border border-line bg-white/5 pr-5 pl-3.5 font-tech text-[15px] font-semibold text-ink aria-pressed:border-[var(--c)] aria-pressed:bg-[color-mix(in_srgb,var(--c)_16%,transparent)]">
-              <i className="size-3.5 rounded-full bg-[var(--c)] shadow-[0_0_12px_var(--c)]" />
-              {x.name}
-            </button>
-          ))}
-        </div>
-        <p className="min-h-[2.8em] max-w-[40ch] font-serif text-[clamp(22px,2.6vw,30px)] leading-snug italic" aria-live="polite">
-          {r
-            ? `${r.name}. Talk your way past a standoff, threaten your way through it, or show mercy nobody asked for. Your Resonance shapes your reputation, and which doors open.`
-            : "White, Blue, Black, Red or Green. Pick one."}
-        </p>
-      </div>
+      <figure className="mx-auto m-0 max-w-[900px] text-center">
+        <blockquote className="m-0 font-serif text-[clamp(26px,3.4vw,40px)] leading-snug text-balance italic">
+          Talk your way past a standoff, threaten your way through it, or show mercy nobody asked for.
+        </blockquote>
+        <figcaption className="mt-5 font-tech text-sm text-dim">The Periphery remembers how you answer.</figcaption>
+      </figure>
     </section>
   );
 }
@@ -326,7 +312,7 @@ export default function App() {
         <Features />
         <StarChart />
         <Crew />
-        <Resonance />
+        <Choices />
         <Leviathan />
         <Studio />
       </main>
